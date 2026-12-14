@@ -60,6 +60,9 @@ browser form changes, and truthful behavior while integrations are disconnected.
 
 ## Sponsor integration plan
 
+The completed sponsor architecture and data flow are documented in
+[`docs/COMPLETED_SPONSOR_WORKFLOW.md`](docs/COMPLETED_SPONSOR_WORKFLOW.md).
+
 1. smol machines: execute the actual task agent in the sandbox/cloud.
 2. Notte: operate the provider portal through its browser.
 3. traceroot: record and replay task runs and evaluation results.

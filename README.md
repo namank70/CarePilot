@@ -63,6 +63,43 @@ browser form changes, and truthful behavior while integrations are disconnected.
 The completed sponsor architecture and data flow are documented in
 [`docs/COMPLETED_SPONSOR_WORKFLOW.md`](docs/COMPLETED_SPONSOR_WORKFLOW.md).
 
+### Completed sponsor connection and workflow
+
+```mermaid
+flowchart TD
+    P[Patient request] --> UI[CarePilot patient experience]
+    UI --> O[OpenAI
+    understand request and constraints]
+    O --> API[CarePilot task dispatcher]
+    API --> S[smol
+    run agent in isolated machine]
+    S --> N[Notte
+    control provider browser]
+    N --> PORTAL[Synthetic provider portal]
+    PORTAL --> DB[(Clinic state and appointments)]
+    DB --> V[CarePilot verifier
+    confirm saved state]
+    V --> T[traceroot
+    trace actions and evaluation]
+    V --> RESULT{Confirmed?}
+    RESULT -->|Yes| C[Return confirmation and evidence]
+    RESULT -->|No| SAFE[Keep original appointment
+    report needs attention]
+    C --> P
+    SAFE --> P
+    C -. optional .-> PR[Primitive
+    confirmation email]
+    C -. optional .-> PH[Photon
+    patient status message]
+    T --> E[Before-and-after evaluation]
+    E --> S
+```
+
+The core path is OpenAI → CarePilot → smol → Notte → provider portal →
+persisted clinic state → verifier → traceroot evidence → patient result.
+Primitive and Photon are downstream notification channels only: they run after
+the appointment is verified and cannot determine whether the chore succeeded.
+
 1. smol machines: execute the actual task agent in the sandbox/cloud.
 2. Notte: operate the provider portal through its browser.
 3. traceroot: record and replay task runs and evaluation results.

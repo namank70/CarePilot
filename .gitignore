@@ -1,0 +1,17 @@
+.venv/
+.agent-venv/
+.tools/
+tmp/
+.data/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.env
+.env.*
+!.env.example
+node_modules/
+web/dist/
+*.db
+*.sqlite*
+jobs/
+
